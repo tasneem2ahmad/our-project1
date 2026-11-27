@@ -1,70 +1,187 @@
-# Getting Started with Create React App
+# Salon Website | موقع صالون
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+[English](#english) | [العربية](#arabic)
 
-## Available Scripts
+<a id="english"></a>
 
-In the project directory, you can run:
+## English
 
-### `npm start`
+A React website prototype for a hair salon, featuring a home page, salon information, a hair-care product showcase, contact forms, and sign-in/sign-up screens. The project demonstrates component-based UI development, Bootstrap layouts, and client-side routing.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### Pages
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+| Route | Content |
+| --- | --- |
+| `/` | Home page with carousel, service cards, statistics, and staff content |
+| `/about` | Salon information |
+| `/shop` | Hair-care product images and prices |
+| `/contact` | Contact form UI |
+| `/reg` | Sign-in and sign-up UI |
 
-### `npm test`
+### Technology stack
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- React 17.0.2 and JSX.
+- React Router DOM 6.2.
+- Bootstrap 5.1 and React Bootstrap 2.
+- CSS stylesheets organized by page.
+- Axios for the existing login request.
+- Create React App tooling through `react-scripts` 2.1.8.
 
-### `npm run build`
+### Run locally
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```powershell
+git clone https://github.com/tasneem2ahmad/our-project1.git
+cd our-project1
+npm install --legacy-peer-deps
+npm start
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+The development server normally opens `http://localhost:3000/`; use the address printed in the terminal if that port is occupied.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+The dependency tree combines older Create React App tooling with newer packages. `--legacy-peer-deps` allows npm to resolve the legacy peer-dependency tree, but does not establish compatibility with every Node.js version. The repository does not pin a Node.js version, and a clean installation/build has not been verified for this documentation update.
 
-### `npm run eject`
+### Available commands
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+| Command | Purpose |
+| --- | --- |
+| `npm start` | Start the development server |
+| `npm run build` | Create production output in `build/` |
+| `npm test` | Invoke the configured React test runner |
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+The test script is present, but no dedicated test files are included in the current source tree.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### Project structure
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+| Path | Responsibility |
+| --- | --- |
+| `src/index.js` | Application entry point and `BrowserRouter` |
+| `src/Maincomponnent.jsx` | Page routes and shared layout |
+| `src/NavBar.jsx`, `src/FOOT.jsx` | Shared navigation and footer |
+| `src/home/` | Homepage components |
+| `src/ABOUT/` | About page |
+| `src/SHOP/` | Product showcase |
+| `src/CONTACT/` | Contact page and form |
+| `src/REG/` | Registration and sign-in screens |
+| `public/` | HTML entry point and image assets |
 
-## Learn More
+### Current scope
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+This version presents the salon's React frontend: routed pages, service content, product cards, and account/contact form screens. Backend integration and transactional commerce are covered by the roadmap below.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Roadmap
 
-### Code Splitting
+These items are planned and are not implemented as complete workflows in this version.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+- [ ] Connect login form values to a backend API and implement session handling and user-facing errors.
+- [ ] Connect account registration to a backend service with validation.
+- [ ] Replace the contact form placeholder with a working message-submission endpoint.
+- [ ] Add cart, checkout, and order-submission workflows.
+- [ ] Restore missing page assets and standardize asset references.
+- [ ] Update the legacy build dependencies and add route/form tests.
 
-### Analyzing the Bundle Size
+### Setup notes
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+- The current sign-in handler points to a fixed external endpoint and sends no entered credentials. A complete authentication flow is a roadmap item; backend availability has not been verified.
+- The contact form currently targets `/action_page.php`, whose implementation is not included.
+- Some About-page image references, including `images/loading.gif`, have no matching file in the repository.
+- `BrowserRouter` deployments require a host fallback to `index.html` for direct visits to `/about` or `/shop`.
+- Preserve applicable third-party template attribution when reusing source markup.
 
-### Making a Progressive Web App
+### Maintainer
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+[Tasneem Shehata](https://github.com/tasneem2ahmad)
 
-### Advanced Configuration
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+<a id="arabic"></a>
 
-### Deployment
+## العربية
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+### نبذة عن المشروع
 
-### `npm run build` fails to minify
+نموذج واجهة ويب لصالون شعر باستخدام React. يعرض الصفحة الرئيسية ومعلومات الصالون ومنتجات العناية بالشعر وصفحة التواصل وواجهات تسجيل الدخول وإنشاء الحساب.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+يوضح المشروع تقسيم واجهة المستخدم إلى مكوّنات قابلة لإعادة الاستخدام، واستخدام Bootstrap في التخطيط، والتنقل بين الصفحات باستخدام React Router.
+
+### الصفحات
+
+| المسار | المحتوى |
+| --- | --- |
+| `/` | صور متحركة للخدمات وبطاقات وإحصاءات ومحتوى فريق العمل |
+| `/about` | معلومات الصالون |
+| `/shop` | عرض صور وأسعار منتجات العناية بالشعر |
+| `/contact` | واجهة نموذج التواصل |
+| `/reg` | واجهات تسجيل الدخول وإنشاء الحساب |
+
+### التقنيات المستخدمة
+
+- React 17.0.2 وJSX.
+- React Router DOM 6.2.
+- Bootstrap 5.1 وReact Bootstrap 2.
+- ملفات CSS موزعة حسب الصفحات.
+- Axios لطلب تسجيل الدخول الموجود في الكود.
+- أدوات Create React App عبر `react-scripts` 2.1.8.
+
+### التشغيل محليًا
+
+```powershell
+git clone https://github.com/tasneem2ahmad/our-project1.git
+cd our-project1
+npm install --legacy-peer-deps
+npm start
+```
+
+عادة يفتح خادم التطوير على `http://localhost:3000/`. استخدم العنوان الظاهر في الطرفية لو المنفذ مشغول.
+
+المشروع يجمع بين أدوات Create React App قديمة وحزم أحدث. خيار `--legacy-peer-deps` يساعد npm في التعامل مع تعارضات Peer Dependencies، لكنه لا يضمن التوافق مع كل إصدارات Node.js. لا يوجد إصدار Node.js محدد في المستودع، ولم يُختبر تثبيت وبناء جديد أثناء تحديث التوثيق.
+
+### الأوامر المتاحة
+
+| الأمر | الوظيفة |
+| --- | --- |
+| `npm start` | تشغيل خادم التطوير |
+| `npm run build` | إنشاء ملفات الإنتاج في مجلد `build/` |
+| `npm test` | استدعاء مشغّل الاختبارات المضبوط في المشروع |
+
+يوجد أمر للاختبار في إعدادات الحزم، لكن لا توجد ملفات اختبارات مخصصة ضمن شجرة الكود الحالية.
+
+### تنظيم المشروع
+
+| المسار | المسؤولية |
+| --- | --- |
+| `src/index.js` | بداية التطبيق وBrowserRouter |
+| `src/Maincomponnent.jsx` | المسارات والتخطيط العام |
+| `src/NavBar.jsx` و`src/FOOT.jsx` | شريط التنقل والتذييل |
+| `src/home/` | مكوّنات الصفحة الرئيسية |
+| `src/ABOUT/` | صفحة التعريف |
+| `src/SHOP/` | عرض المنتجات |
+| `src/CONTACT/` | صفحة ونموذج التواصل |
+| `src/REG/` | واجهات الحسابات |
+| `public/` | ملف HTML والصور العامة |
+
+### نطاق النسخة الحالية
+
+تعرض هذه النسخة واجهة الصالون باستخدام React: الصفحات والتنقل ومحتوى الخدمات وبطاقات المنتجات وشاشات الحسابات والتواصل. تكامل الخادم وعمليات الشراء الكاملة موضّحان في خطة التطوير التالية.
+
+### خطط التطوير القادمة
+
+هذه العناصر مخططة، ولا تمثل مسارات تشغيل مكتملة في النسخة الحالية.
+
+- [ ] ربط قيم نموذج الدخول بـAPI وإدارة الجلسة ورسائل الأخطاء للمستخدم.
+- [ ] ربط إنشاء الحساب بخادم مع التحقق من المدخلات.
+- [ ] استبدال المسار المؤقت لنموذج التواصل بنقطة إرسال رسائل فعلية.
+- [ ] إضافة سلة الشراء وإتمام الطلب وإرساله.
+- [ ] استكمال ملفات الصور وتوحيد مسارات الأصول.
+- [ ] تحديث اعتماديات البناء القديمة وإضافة اختبارات للصفحات والنماذج.
+
+### ملاحظات الإعداد
+
+- معالج الدخول الحالي يتجه إلى عنوان خارجي ثابت ولا يرسل بيانات المستخدم المدخلة. المصادقة المكتملة ضمن الخطة، ولم يُتحقق من توافر الخادم الخارجي.
+- نموذج التواصل يشير حاليًا إلى `/action_page.php`، وتنفيذه غير مرفق بالمستودع.
+- بعض صور صفحة About، مثل `images/loading.gif`، لا تقابلها ملفات في المستودع.
+- يحتاج النشر باستخدام BrowserRouter إلى إعادة المسارات المباشرة إلى `index.html`.
+- احتفظ بإشارات النسبة والتراخيص المطلوبة للقوالب المستخدمة.
+
+### المسؤولة عن المستودع
+
+[تسنيم شحاتة](https://github.com/tasneem2ahmad)
